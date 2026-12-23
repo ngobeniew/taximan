@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taximan · taxi change, sorted</title>
+  <meta name="description" content="Front seat in the taxi? Taximan works out everyone's change, keeps the trip total and remembers who you still owe. Works offline.">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Taximan</span></div>
+    <div class="top-right">
+      <div id="trip-strip" class="trip-strip" aria-live="polite"></div>
+      <button class="help-btn" data-do="help" aria-label="How to use Taximan">?</button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="collect"><svg><use href="#i-coins"/></svg><span>Collect</span></button>
+    <button data-tab="chart"><svg><use href="#i-grid"/></svg><span>Chart</span></button>
+    <button data-tab="trip"><svg><use href="#i-list"/></svg><span>Trip</span></button>
+    <button data-tab="routes"><svg><use href="#i-pin"/></svg><span>Routes</span></button>
+  </nav>
+
+  <dialog id="help" class="help" aria-labelledby="help-title">
+    <div class="help-head">
+      <h2 id="help-title" tabindex="-1" autofocus>How to use Taximan</h2>
+      <button class="icon-btn" data-do="help-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <ol class="steps">
+      <li><b>Add your stops once.</b> On <em>Routes</em>, add each place people pay for and its fare. They stay saved on your phone.</li>
+      <li><b>Tap who's going where.</b> On <em>Collect</em>, tap a destination for each person. Two people to the same place? Tap it twice. Tapped wrong? Use the <b>−</b>.</li>
+      <li><b>Tap the money they gave.</b> Tap R20, R50, R100… You can tap more than one, like R100 + R20. Use <em>Other</em> for odd amounts, or <em>Paid exactly</em> if there's no change.</li>
+      <li><b>Give the change.</b> The big green number is their change, with the notes and coins to make it. Hand it over and tap <em>Change given</em>.</li>
+      <li><b>No change on you?</b> Tap <em>Owe them later</em> and add a note like "back row, grey hoodie". It waits on <em>Trip</em> until you tap <em>Gave it</em>.</li>
+      <li><b>Pay the driver.</b> <em>Trip</em> shows exactly what to hand the driver and what to keep back for change you still owe. Tap <em>Start a new trip</em> for the next ride.</li>
+    </ol>
+    <h3>Handy extras</h3>
+    <ul class="tips">
+      <li><b>Undo</b> (the curved arrow at the top) brings back the last payment so you can fix it.</li>
+      <li><b>Chart</b> shows the change for every note before the money even reaches you.</li>
+      <li><b>Fares went up?</b> On <em>Routes</em>, add R1, R2 or R5 to every fare in one tap.</li>
+      <li><b>Share link</b> sends your stops and fares to someone else on the route.</li>
+    </ul>
+    <h3>Put it on your home screen</h3>
+    <ul class="tips">
+      <li><b>Android (Chrome):</b> tap ⋮, then <em>Add to Home screen</em> or <em>Install app</em>.</li>
+      <li><b>iPhone (Safari):</b> tap Share, then <em>Add to Home Screen</em>.</li>
+      <li>It then opens like an app and works with no signal.</li>
+    </ul>
+    <button class="primary wide" data-do="help-close">Got it</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="i-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.6-2.4-2.9-5.5-3"/></g></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></g></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v8M9 13l3 3 3-3"/><rect x="3" y="4" width="18" height="16" rx="3"/></g></symbol>
+    </defs>
+  </svg>
+  <noscript><p class="noscript">Taximan needs JavaScript to work out change.</p></noscript>
+</body>
+</html>
